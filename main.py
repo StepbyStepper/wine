@@ -1,3 +1,4 @@
+import argparse
 from collections import defaultdict
 from datetime import datetime
 from http.server import HTTPServer, SimpleHTTPRequestHandler
@@ -32,7 +33,15 @@ def group_wines_by_category(wines):
 
 
 def main():
-    wines_df = pandas.read_excel('wine3.xlsx', keep_default_na=False)
+    parser = argparse.ArgumentParser(description='Запуск сайта магазина вин')
+    parser.add_argument(
+        '--file',
+        default='wine_catalog.xlsx',
+        help='Путь к Excel-файлу с каталогом продукции'
+    )
+    args = parser.parse_args()
+
+    wines_df = pandas.read_excel(args.file, keep_default_na=False)
     wines = wines_df.to_dict(orient='records')
 
     grouped_wines = group_wines_by_category(wines)
